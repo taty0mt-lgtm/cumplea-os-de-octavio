@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152b">
+  <title>Octavio | 43 años</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #07152b;
+      color: #f8f0dc;
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+    }
+
+    .invitation {
+      width: 100%;
+      max-width: 520px;
+      min-height: 750px;
+      border: 1px solid #c7a45a;
+      outline: 1px solid #c7a45a;
+      outline-offset: 7px;
+      padding: 55px 25px;
+      text-align: center;
+      position: relative;
+      background:
+        radial-gradient(ellipse at top, #18345a 0%, #07152b 65%);
+      overflow: hidden;
+    }
+
+    .invitation::before,
+    .invitation::after {
+      content: "✦";
+      position: absolute;
+      color: #d8b66e;
+      font-size: 35px;
+    }
+
+    .invitation::before {
+      top: 20px;
+      left: 20px;
+    }
+
+    .invitation::after {
+      bottom: 20px;
+      right: 20px;
+    }
+
+    .top-label {
+      color: #d8b66e;
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 35px;
+    }
+
+    .ornament {
+      color: #d8b66e;
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(55px, 12vw, 85px);
+      font-weight: 500;
+      color: #e6c77e;
+      line-height: 1;
+      margin: 15px 0;
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .age {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 100px;
+      line-height: 1;
+      color: #d8b66e;
+      margin: 15px 0;
+    }
+
+    .message {
+      font-size: 12px;
+      line-height: 2;
+      color: #ded9ca;
+      margin: 20px auto;
+      max-width: 340px;
+    }
+
+    .gold-line {
+      width: 110px;
+      height: 1px;
+      background: #c7a45a;
+      margin: 25px auto;
+    }
+
+    .date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 29px;
+      color: #e6c77e;
+      letter-spacing: 2px;
+    }
+
+    .time {
+      font-size: 12px;
+      margin-top: 12px;
+      letter-spacing: 2px;
+    }
+
+    .countdown-title {
+      color: #d8b66e;
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-top: 35px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 18px 0;
+    }
+
+    .countdown div {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .countdown strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      color: #e6c77e;
+    }
+
+    .countdown span {
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .location {
+      font-size: 12px;
+      margin-top: 25px;
+      color: #ded9ca;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 15px 25px;
+      border: 1px solid #d8b66e;
+      color: #e6c77e;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: 2px;
+      transition: .3s;
+    }
+
+    .button:hover {
+      background: #d8b66e;
+      color: #07152b;
+    }
+
+    .footer {
+      margin-top: 35px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: #d8b66e;
+    }
+
+    @media (max-width: 450px) {
+      .invitation {
+        min-height: 700px;
+        padding: 45px 15px;
+      }
+
+      .countdown {
+        gap: 13px;
+      }
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .invitation > * {
+      animation: appear 1.2s ease both;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="invitation">
+
+    <p class="top-label">Una celebración especial</p>
+
+    <div class="ornament">✦ ✧ ✦</div>
+
+    <p class="subtitle">Estás cordialmente invitado</p>
+
+    <h1>Octavio</h1>
+
+    <div class="gold-line"></div>
+
+    <p class="subtitle">Celebra conmigo mis</p>
+
+    <div class="age">43</div>
+
+    <p class="subtitle">Años</p>
+
+    <p class="message">
+      Hay momentos que merecen ser celebrados
+      y personas especiales con quienes compartirlos.
+      Será un placer contar con tu presencia
+      en este día tan especial.
+    </p>
+
+    <div class="gold-line"></div>
+
+    <p class="date">06 · ENERO · 2027</p>
+
+    <p class="time">MIÉRCOLES · 6:00 PM</p>
+
+    <p class="countdown-title">FALTAN PARA LA CELEBRACIÓN</p>
+
+    <div class="countdown">
+      <div>
+        <strong id="days">00</strong>
+        <span>DÍAS</span>
+      </div>
+
+      <div>
+        <strong id="hours">00</strong>
+        <span>HORAS</span>
+      </div>
+
+      <div>
+        <strong id="minutes">00</strong>
+        <span>MINUTOS</span>
+      </div>
+
+      <div>
+        <strong id="seconds">00</strong>
+        <span>SEGUNDOS</span>
+      </div>
+    </div>
+
+    <p class="location">
+      📍 Lugar de celebración por confirmar
+    </p>
+
+    <a
+      class="button"
+      href="https://wa.me/?text=Hola%2C%20confirmo%20mi%20asistencia%20al%20cumplea%C3%B1os%20de%20Octavio."
+      target="_blank"
+      rel="noopener noreferrer">
+      CONFIRMAR ASISTENCIA
+    </a>
+
+    <p class="footer">
+      ¡Te esperamos!
+    </p>
+
+  </main>
+
+  <script>
+    const eventDate = new Date(
+      "2027-01-06T18:00:00-05:00"
+    ).getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const difference = eventDate - now;
+
+      if (difference <= 0) {
+        document.querySelector(".countdown-title")
+          .textContent = "¡HOY ES LA CELEBRACIÓN!";
+        
+        ["days", "hours", "minutes", "seconds"]
+          .forEach(id => {
+            document.getElementById(id).textContent = "00";
+          });
+
+        return;
+      }
+
+      document.getElementById("days").textContent =
+        Math.floor(difference / 86400000);
+
+      document.getElementById("hours").textContent =
+        Math.floor((difference / 3600000) % 24);
+
+      document.getElementById("minutes").textContent =
+        Math.floor((difference / 60000) % 60);
+
+      document.getElementById("seconds").textContent =
+        Math.floor((difference / 1000) % 60);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+
+</body>
+</html>
