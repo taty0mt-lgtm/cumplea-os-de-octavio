@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -228,6 +227,101 @@ main.visible {
   pointer-events: none;
 }
 
+/* GLOBOS */
+
+.balloon-cluster {
+  position: absolute;
+  width: 165px;
+  height: 235px;
+  z-index: 1;
+  pointer-events: none;
+  animation: float 4.5s ease-in-out infinite;
+}
+
+.balloon-cluster.left {
+  top: 2px;
+  left: -8px;
+}
+
+.balloon-cluster.right {
+  right: -10px;
+  bottom: 75px;
+  transform: scale(.92);
+  animation-delay: 1.2s;
+}
+
+.balloon {
+  position: absolute;
+  width: 66px;
+  height: 86px;
+  border-radius: 50% 50% 46% 46%;
+  box-shadow: inset -10px -12px 17px #0007,
+              inset 7px 7px 13px #ffffff75,
+              0 8px 16px #0008;
+}
+
+.balloon::before {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 37px;
+  top: 10px;
+  left: 11px;
+  border-radius: 50%;
+  background: #ffffffa8;
+  filter: blur(2px);
+  transform: rotate(24deg);
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 100px;
+  top: 82px;
+  left: 50%;
+  background: linear-gradient(#e9bd62, #d9d9d9aa);
+  transform: rotate(7deg);
+  transform-origin: top;
+}
+
+.balloon.gold {
+  background: radial-gradient(ellipse at 28% 22%, #fff8d9 0%, #f5d47e 20%, #c18a2e 58%, #68420f 100%);
+}
+
+.balloon.blue {
+  background: radial-gradient(ellipse at 28% 20%, #e4f2ff 0%, #557da9 13%, #102c50 48%, #020814 100%);
+}
+
+.balloon.clear {
+  background:
+    radial-gradient(circle at 27% 25%, #fff 0 1.5px, transparent 2px),
+    radial-gradient(circle at 70% 18%, #f7d27c 0 2px, transparent 2.8px),
+    radial-gradient(circle at 55% 48%, #fff1bd 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 25% 65%, #e9bd62 0 2px, transparent 3px),
+    radial-gradient(circle at 75% 72%, #fff 0 1.3px, transparent 2px),
+    radial-gradient(ellipse at 30% 20%, #ffffffa8, #ffffff30 35%, #d5e6f52b 70%, #ffffff12);
+  border: 1px solid #f8e4b5b8;
+  box-shadow: inset 5px 5px 13px #ffffff75,
+              inset -8px -10px 15px #b7d7f033,
+              0 8px 16px #0008;
+}
+
+.balloon.clear::before {
+  background: #ffffffc9;
+}
+
+.balloon.b1 { left: 8px; top: 40px; transform: rotate(-13deg) scale(.95); }
+.balloon.b2 { left: 65px; top: 5px; transform: rotate(8deg) scale(1.08); }
+.balloon.b3 { left: 90px; top: 75px; transform: rotate(15deg) scale(.95); }
+.balloon.b4 { left: 23px; top: 125px; transform: rotate(-5deg) scale(.9); }
+.balloon.b5 { left: 105px; top: 150px; transform: rotate(11deg) scale(.8); }
+
+@media(max-width: 400px) {
+  .balloon-cluster { transform: scale(.68); transform-origin: top left; }
+  .balloon-cluster.right { transform: scale(.64); transform-origin: bottom right; }
+}
+
 .decor {
   position: absolute;
   font-size: 75px;
@@ -236,9 +330,11 @@ main.visible {
   animation: float 4s ease-in-out infinite;
 }
 
-.decor.one { top: 10px; left: -20px; }
-.decor.two { right: -20px; bottom: 100px; animation-delay: 1s; }
-.decor.three { left: -15px; bottom: 20px; animation-delay: 2s; }
+.decor.three {
+  left: -15px;
+  bottom: 20px;
+  animation-delay: 2s;
+}
 
 .kicker {
   position: relative;
@@ -284,7 +380,9 @@ main.visible {
   background: linear-gradient(90deg, transparent, var(--gold));
 }
 
-.gold-divider::after { transform: rotate(180deg); }
+.gold-divider::after {
+  transform: rotate(180deg);
+}
 
 .honoring {
   font-family: 'Cormorant Garamond', serif;
@@ -348,7 +446,9 @@ main.visible {
   line-height: 1;
 }
 
-.date-grid .year { font-size: 21px; }
+.date-grid .year {
+  font-size: 21px;
+}
 
 .message {
   color: #ded8ca;
@@ -357,6 +457,19 @@ main.visible {
   line-height: 1.6;
   margin: 30px auto;
   max-width: 360px;
+}
+
+.validity {
+  display: inline-block;
+  margin: -8px auto 25px;
+  padding: 11px 17px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(120deg, #e9bd621c, #ffffff08);
+  color: var(--lightgold);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  box-shadow: 0 0 18px #e9bd6220;
 }
 
 /* CONTADOR */
@@ -470,10 +583,7 @@ main.visible {
   <span class="star" style="bottom:8%;left:35%">✦</span>
 </div>
 
-<!-- SOBRE -->
-
 <section class="cover" id="cover">
-
   <p class="cover-subtitle">UNA INVITACIÓN ESPECIAL</p>
 
   <div class="envelope">
@@ -487,51 +597,54 @@ main.visible {
   <button class="gold-button" id="openInvitation">
     ABRIR INVITACIÓN ✨
   </button>
-
 </section>
 
-<!-- INVITACIÓN -->
-
 <main id="invitation">
-
   <div class="card">
 
-    <div class="decor one">🎈</div>
-    <div class="decor two">🎈</div>
+    <div class="balloon-cluster left" aria-hidden="true">
+      <span class="balloon blue b1"></span>
+      <span class="balloon gold b2"></span>
+      <span class="balloon clear b3"></span>
+      <span class="balloon gold b4"></span>
+      <span class="balloon clear b5"></span>
+    </div>
+
+    <div class="balloon-cluster right" aria-hidden="true">
+      <span class="balloon clear b1"></span>
+      <span class="balloon blue b2"></span>
+      <span class="balloon gold b3"></span>
+      <span class="balloon clear b4"></span>
+      <span class="balloon gold b5"></span>
+    </div>
+
     <div class="decor three">🎁</div>
 
     <p class="kicker">¡TE INVITAMOS A CELEBRAR!</p>
-
     <h1 class="age-title">43 años</h1>
-
     <p class="celebration">C E L E B R A C I Ó N</p>
 
     <div class="gold-divider">♥</div>
 
     <p class="honoring">EN HONOR A</p>
-
     <h2 class="name">Octavio</h2>
-
     <div class="stars">✦ ★ ✦</div>
 
     <div class="date-grid">
-
       <div>
         <span>MIÉRCOLES</span>
-        <span>ENERO</span>
       </div>
 
       <div>
+        <span>ENERO</span>
         <strong>06</strong>
         <span class="year">2027</span>
       </div>
 
       <div>
-        <span>HORA</span>
-        <strong>6:30</strong>
-        <span>P. M.</span>
+        <span>06:30</span>
+        <span class="year">P. M.</span>
       </div>
-
     </div>
 
     <p class="message">
@@ -542,40 +655,32 @@ main.visible {
       ¡Será un placer celebrar contigo!
     </p>
 
-    <!-- CUENTA REGRESIVA -->
+    <p class="validity">✦ Invitación válida para 2 personas ✦</p>
 
     <p class="section-label">
       FALTA MUY POCO PARA CELEBRAR
     </p>
 
     <div class="countdown">
-
       <div>
         <strong id="days">00</strong>
         <span>DÍAS</span>
       </div>
-
       <div>
         <strong id="hours">00</strong>
         <span>HORAS</span>
       </div>
-
       <div>
         <strong id="minutes">00</strong>
         <span>MINUTOS</span>
       </div>
-
       <div>
         <strong id="seconds">00</strong>
         <span>SEGUNDOS</span>
       </div>
-
     </div>
 
-    <!-- UBICACIÓN Y WHATSAPP -->
-
     <div class="actions">
-
       <a
         class="action-button"
         href="https://maps.app.goo.gl/YQ8gddkqFgMRMuqr5"
@@ -592,10 +697,7 @@ main.visible {
         rel="noopener noreferrer">
         💬 CONFIRMAR ASISTENCIA
       </a>
-
     </div>
-
-    <!-- MÚSICA -->
 
     <button class="music-button" id="musicButton">
       ♫ ACTIVAR MÚSICA
@@ -612,18 +714,15 @@ main.visible {
     </iframe>
 
     <p class="footer">¡Te esperamos!</p>
-
   </div>
-
 </main>
 
 <canvas id="confetti"></canvas>
 
 <script>
-
 // WHATSAPP
 
-const whatsappNumber = "51940184475";
+const whatsappNumber = "519401844475";
 
 const message =
   "¡Hola! Confirmo mi asistencia al cumpleaños de Octavio";
@@ -639,7 +738,6 @@ const invitation = document.getElementById("invitation");
 
 document.getElementById("openInvitation")
 .addEventListener("click", () => {
-
   cover.classList.add("closed");
 
   setTimeout(() => {
@@ -652,7 +750,6 @@ document.getElementById("openInvitation")
     top: 0,
     behavior: "smooth"
   });
-
 });
 
 // CUENTA REGRESIVA
@@ -661,12 +758,10 @@ const eventDate =
   new Date("2027-01-06T18:30:00-05:00").getTime();
 
 function updateCountdown() {
-
   const now = Date.now();
   const difference = eventDate - now;
 
   if (difference <= 0) {
-
     document.querySelector(".section-label")
       .textContent = "¡HOY ES LA CELEBRACIÓN!";
 
@@ -689,13 +784,12 @@ function updateCountdown() {
     document.getElementById(id).textContent =
       String(values[id]).padStart(2, "0");
   });
-
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// MÚSICA DE YOUTUBE DESDE EL SEGUNDO 36
+// MÚSICA DESDE EL SEGUNDO 36
 
 const music = document.getElementById("backgroundMusic");
 const musicButton = document.getElementById("musicButton");
@@ -704,9 +798,7 @@ const youtubeVideoId = "TgQ3Bc14U6o";
 let musicPlaying = false;
 
 musicButton.addEventListener("click", () => {
-
   if (!musicPlaying) {
-
     music.src =
       "https://www.youtube.com/embed/" +
       youtubeVideoId +
@@ -715,15 +807,11 @@ musicButton.addEventListener("click", () => {
 
     musicButton.textContent = "♫ PAUSAR MÚSICA";
     musicPlaying = true;
-
   } else {
-
     music.src = "";
     musicButton.textContent = "♫ ACTIVAR MÚSICA";
     musicPlaying = false;
-
   }
-
 });
 
 // CONFETI
@@ -743,11 +831,9 @@ resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
 
 function launchConfetti() {
-
   particles = [];
 
   for (let i = 0; i < 170; i++) {
-
     particles.push({
       x: Math.random() * canvas.width,
       y: -Math.random() * canvas.height,
@@ -758,7 +844,6 @@ function launchConfetti() {
       rotationSpeed: Math.random() * 8 - 4,
       opacity: 1
     });
-
   }
 
   if (animationFrame) {
@@ -766,21 +851,17 @@ function launchConfetti() {
   }
 
   animateConfetti();
-
 }
 
 function animateConfetti() {
-
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   particles.forEach(p => {
-
     p.y += p.speed;
     p.x += p.drift;
     p.rotation += p.rotationSpeed;
 
     ctx.save();
-
     ctx.translate(p.x, p.y);
     ctx.rotate(p.rotation * Math.PI / 180);
     ctx.globalAlpha = p.opacity;
@@ -808,7 +889,6 @@ function animateConfetti() {
     if (p.y > canvas.height + 20) {
       p.opacity = 0;
     }
-
   });
 
   particles = particles.filter(p => p.opacity > 0);
@@ -819,9 +899,7 @@ function animateConfetti() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     animationFrame = null;
   }
-
 }
-
 </script>
 
 </body>
