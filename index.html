@@ -227,6 +227,20 @@ main.visible {
   pointer-events: none;
 }
 
+.decor {
+  position: absolute;
+  font-size: 75px;
+  opacity: .85;
+  filter: drop-shadow(0 8px 12px #0008);
+  animation: float 4s ease-in-out infinite;
+}
+
+.decor.three {
+  left: -15px;
+  bottom: 20px;
+  animation-delay: 2s;
+}
+
 /* GLOBOS */
 
 .balloon-cluster {
@@ -311,29 +325,46 @@ main.visible {
   background: #ffffffc9;
 }
 
-.balloon.b1 { left: 8px; top: 40px; transform: rotate(-13deg) scale(.95); }
-.balloon.b2 { left: 65px; top: 5px; transform: rotate(8deg) scale(1.08); }
-.balloon.b3 { left: 90px; top: 75px; transform: rotate(15deg) scale(.95); }
-.balloon.b4 { left: 23px; top: 125px; transform: rotate(-5deg) scale(.9); }
-.balloon.b5 { left: 105px; top: 150px; transform: rotate(11deg) scale(.8); }
+.balloon.b1 {
+  left: 8px;
+  top: 40px;
+  transform: rotate(-13deg) scale(.95);
+}
+
+.balloon.b2 {
+  left: 65px;
+  top: 5px;
+  transform: rotate(8deg) scale(1.08);
+}
+
+.balloon.b3 {
+  left: 90px;
+  top: 75px;
+  transform: rotate(15deg) scale(.95);
+}
+
+.balloon.b4 {
+  left: 23px;
+  top: 125px;
+  transform: rotate(-5deg) scale(.9);
+}
+
+.balloon.b5 {
+  left: 105px;
+  top: 150px;
+  transform: rotate(11deg) scale(.8);
+}
 
 @media(max-width: 400px) {
-  .balloon-cluster { transform: scale(.68); transform-origin: top left; }
-  .balloon-cluster.right { transform: scale(.64); transform-origin: bottom right; }
-}
+  .balloon-cluster {
+    transform: scale(.68);
+    transform-origin: top left;
+  }
 
-.decor {
-  position: absolute;
-  font-size: 75px;
-  opacity: .85;
-  filter: drop-shadow(0 8px 12px #0008);
-  animation: float 4s ease-in-out infinite;
-}
-
-.decor.three {
-  left: -15px;
-  bottom: 20px;
-  animation-delay: 2s;
+  .balloon-cluster.right {
+    transform: scale(.64);
+    transform-origin: bottom right;
+  }
 }
 
 .kicker {
@@ -563,11 +594,25 @@ main.visible {
 }
 
 @media(max-width: 400px) {
-  .card { padding: 45px 16px 35px; }
-  .countdown { gap: 7px; }
-  .countdown div { width: 59px; }
-  .date-grid strong { font-size: 36px; }
-  .date-grid span { font-size: 8px; }
+  .card {
+    padding: 45px 16px 35px;
+  }
+
+  .countdown {
+    gap: 7px;
+  }
+
+  .countdown div {
+    width: 59px;
+  }
+
+  .date-grid strong {
+    font-size: 36px;
+  }
+
+  .date-grid span {
+    font-size: 8px;
+  }
 }
 </style>
 </head>
@@ -583,7 +628,10 @@ main.visible {
   <span class="star" style="bottom:8%;left:35%">✦</span>
 </div>
 
+<!-- SOBRE -->
+
 <section class="cover" id="cover">
+
   <p class="cover-subtitle">UNA INVITACIÓN ESPECIAL</p>
 
   <div class="envelope">
@@ -597,9 +645,13 @@ main.visible {
   <button class="gold-button" id="openInvitation">
     ABRIR INVITACIÓN ✨
   </button>
+
 </section>
 
+<!-- INVITACIÓN -->
+
 <main id="invitation">
+
   <div class="card">
 
     <div class="balloon-cluster left" aria-hidden="true">
@@ -621,16 +673,21 @@ main.visible {
     <div class="decor three">🎁</div>
 
     <p class="kicker">¡TE INVITAMOS A CELEBRAR!</p>
+
     <h1 class="age-title">43 años</h1>
+
     <p class="celebration">C E L E B R A C I Ó N</p>
 
     <div class="gold-divider">♥</div>
 
     <p class="honoring">EN HONOR A</p>
+
     <h2 class="name">Octavio</h2>
+
     <div class="stars">✦ ★ ✦</div>
 
     <div class="date-grid">
+
       <div>
         <span>MIÉRCOLES</span>
       </div>
@@ -645,6 +702,7 @@ main.visible {
         <span>06:30</span>
         <span class="year">P. M.</span>
       </div>
+
     </div>
 
     <p class="message">
@@ -657,30 +715,40 @@ main.visible {
 
     <p class="validity">✦ Invitación válida para 2 personas ✦</p>
 
+    <!-- CUENTA REGRESIVA -->
+
     <p class="section-label">
       FALTA MUY POCO PARA CELEBRAR
     </p>
 
     <div class="countdown">
+
       <div>
         <strong id="days">00</strong>
         <span>DÍAS</span>
       </div>
+
       <div>
         <strong id="hours">00</strong>
         <span>HORAS</span>
       </div>
+
       <div>
         <strong id="minutes">00</strong>
         <span>MINUTOS</span>
       </div>
+
       <div>
         <strong id="seconds">00</strong>
         <span>SEGUNDOS</span>
       </div>
+
     </div>
 
+    <!-- UBICACIÓN Y WHATSAPP -->
+
     <div class="actions">
+
       <a
         class="action-button"
         href="https://maps.app.goo.gl/YQ8gddkqFgMRMuqr5"
@@ -697,7 +765,10 @@ main.visible {
         rel="noopener noreferrer">
         💬 CONFIRMAR ASISTENCIA
       </a>
+
     </div>
+
+    <!-- MÚSICA -->
 
     <button class="music-button" id="musicButton">
       ♫ ACTIVAR MÚSICA
@@ -714,15 +785,18 @@ main.visible {
     </iframe>
 
     <p class="footer">¡Te esperamos!</p>
+
   </div>
+
 </main>
 
 <canvas id="confetti"></canvas>
 
 <script>
-// WHATSAPP
 
-const whatsappNumber = "519401844475";
+// WHATSAPP: NÚMERO CORRECTO
+
+const whatsappNumber = "51940184475";
 
 const message =
   "¡Hola! Confirmo mi asistencia al cumpleaños de Octavio";
@@ -738,6 +812,7 @@ const invitation = document.getElementById("invitation");
 
 document.getElementById("openInvitation")
 .addEventListener("click", () => {
+
   cover.classList.add("closed");
 
   setTimeout(() => {
@@ -750,6 +825,7 @@ document.getElementById("openInvitation")
     top: 0,
     behavior: "smooth"
   });
+
 });
 
 // CUENTA REGRESIVA
@@ -758,10 +834,12 @@ const eventDate =
   new Date("2027-01-06T18:30:00-05:00").getTime();
 
 function updateCountdown() {
+
   const now = Date.now();
   const difference = eventDate - now;
 
   if (difference <= 0) {
+
     document.querySelector(".section-label")
       .textContent = "¡HOY ES LA CELEBRACIÓN!";
 
@@ -784,6 +862,7 @@ function updateCountdown() {
     document.getElementById(id).textContent =
       String(values[id]).padStart(2, "0");
   });
+
 }
 
 updateCountdown();
@@ -798,7 +877,9 @@ const youtubeVideoId = "TgQ3Bc14U6o";
 let musicPlaying = false;
 
 musicButton.addEventListener("click", () => {
+
   if (!musicPlaying) {
+
     music.src =
       "https://www.youtube.com/embed/" +
       youtubeVideoId +
@@ -807,11 +888,15 @@ musicButton.addEventListener("click", () => {
 
     musicButton.textContent = "♫ PAUSAR MÚSICA";
     musicPlaying = true;
+
   } else {
+
     music.src = "";
     musicButton.textContent = "♫ ACTIVAR MÚSICA";
     musicPlaying = false;
+
   }
+
 });
 
 // CONFETI
@@ -831,9 +916,11 @@ resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
 
 function launchConfetti() {
+
   particles = [];
 
   for (let i = 0; i < 170; i++) {
+
     particles.push({
       x: Math.random() * canvas.width,
       y: -Math.random() * canvas.height,
@@ -844,6 +931,7 @@ function launchConfetti() {
       rotationSpeed: Math.random() * 8 - 4,
       opacity: 1
     });
+
   }
 
   if (animationFrame) {
@@ -851,17 +939,21 @@ function launchConfetti() {
   }
 
   animateConfetti();
+
 }
 
 function animateConfetti() {
+
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   particles.forEach(p => {
+
     p.y += p.speed;
     p.x += p.drift;
     p.rotation += p.rotationSpeed;
 
     ctx.save();
+
     ctx.translate(p.x, p.y);
     ctx.rotate(p.rotation * Math.PI / 180);
     ctx.globalAlpha = p.opacity;
@@ -889,6 +981,7 @@ function animateConfetti() {
     if (p.y > canvas.height + 20) {
       p.opacity = 0;
     }
+
   });
 
   particles = particles.filter(p => p.opacity > 0);
@@ -899,7 +992,9 @@ function animateConfetti() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     animationFrame = null;
   }
+
 }
+
 </script>
 
 </body>
